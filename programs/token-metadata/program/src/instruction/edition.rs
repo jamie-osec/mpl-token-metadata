@@ -28,8 +28,7 @@ pub fn convert_master_edition_v1_to_v2(
             AccountMeta::new(one_time_auth, false),
             AccountMeta::new(printing_mint, false),
         ],
-        data: MetadataInstruction::ConvertMasterEditionV1ToV2
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&ConvertMasterEditionV1ToV2)()
             .unwrap(),
     }
 }
@@ -68,8 +67,7 @@ pub fn create_master_edition_v3(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::CreateMasterEditionV3(CreateMasterEditionArgs { max_supply })
-            .try_to_vec()
+        data: MetadataInstruction::CreateMasterEditionV3(CreateMasterEditionArgs { max_supply }borsh::to_vec(&))
             .unwrap(),
     }
 }
@@ -132,8 +130,7 @@ pub fn mint_new_edition_from_master_edition_via_token(
         accounts,
         data: MetadataInstruction::MintNewEditionFromMasterEditionViaToken(
             MintNewEditionFromMasterEditionViaTokenArgs { edition },
-        )
-        .try_to_vec()
+        borsh::to_vec(&))
         .unwrap(),
     }
 }

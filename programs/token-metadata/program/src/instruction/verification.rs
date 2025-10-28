@@ -46,8 +46,7 @@ impl InstructionBuilder for super::builders::Verify {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Verify(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Verify(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -83,8 +82,7 @@ impl InstructionBuilder for super::builders::Unverify {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Unverify(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Unverify(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }

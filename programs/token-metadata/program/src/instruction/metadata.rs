@@ -499,8 +499,7 @@ pub fn create_metadata_accounts_v3(
             },
             is_mutable,
             collection_details,
-        })
-        .try_to_vec()
+        }borsh::to_vec(&))
         .unwrap(),
     }
 }
@@ -510,7 +509,7 @@ pub fn puff_metadata_account(program_id: Pubkey, metadata_account: Pubkey) -> In
     Instruction {
         program_id,
         accounts: vec![AccountMeta::new(metadata_account, false)],
-        data: MetadataInstruction::PuffMetadata.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&PuffMetadata)().unwrap(),
     }
 }
 
@@ -527,8 +526,7 @@ pub fn remove_creator_verification(
             AccountMeta::new(metadata, false),
             AccountMeta::new_readonly(creator, true),
         ],
-        data: MetadataInstruction::RemoveCreatorVerification
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&RemoveCreatorVerification)()
             .unwrap(),
     }
 }
@@ -545,7 +543,7 @@ pub fn set_token_standard(
         AccountMeta::new_readonly(update_authority, true),
         AccountMeta::new_readonly(mint_account, false),
     ];
-    let data = MetadataInstruction::SetTokenStandard.try_to_vec().unwrap();
+    let data = MetadataInstruction::borsh::to_vec(&SetTokenStandard)().unwrap();
 
     if let Some(edition_account) = edition_account {
         accounts.push(AccountMeta::new_readonly(edition_account, false));
@@ -567,7 +565,7 @@ pub fn sign_metadata(program_id: Pubkey, metadata: Pubkey, creator: Pubkey) -> I
             AccountMeta::new(metadata, false),
             AccountMeta::new_readonly(creator, true),
         ],
-        data: MetadataInstruction::SignMetadata.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&SignMetadata)().unwrap(),
     }
 }
 
@@ -592,8 +590,7 @@ pub fn update_metadata_accounts_v2(
             update_authority: new_update_authority,
             primary_sale_happened,
             is_mutable,
-        })
-        .try_to_vec()
+        }borsh::to_vec(&))
         .unwrap(),
     }
 }
@@ -613,8 +610,7 @@ pub fn update_primary_sale_happened_via_token(
             AccountMeta::new_readonly(owner, true),
             AccountMeta::new_readonly(token, false),
         ],
-        data: MetadataInstruction::UpdatePrimarySaleHappenedViaToken
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&UpdatePrimarySaleHappenedViaToken)()
             .unwrap(),
     }
 }
@@ -656,8 +652,7 @@ impl InstructionBuilder for super::builders::Create {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Create(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Create(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -719,8 +714,7 @@ impl InstructionBuilder for super::builders::Mint {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Mint(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Mint(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -789,8 +783,7 @@ impl InstructionBuilder for super::builders::Transfer {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Transfer(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Transfer(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -837,8 +830,7 @@ impl InstructionBuilder for super::builders::Update {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Update(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Update(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -897,8 +889,7 @@ impl InstructionBuilder for super::builders::Print {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Print(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Print(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -940,7 +931,7 @@ impl InstructionBuilder for super::builders::Resize {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Resize.try_to_vec().unwrap(),
+            data: MetadataInstruction::borsh::to_vec(&Resize)().unwrap(),
         }
     }
 }

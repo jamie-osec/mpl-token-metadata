@@ -29,8 +29,7 @@ pub fn bubblegum_set_collection_size(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::BubblegumSetCollectionSize(SetCollectionSizeArgs { size })
-            .try_to_vec()
+        data: MetadataInstruction::BubblegumSetCollectionSize(SetCollectionSizeArgs { size }borsh::to_vec(&))
             .unwrap(),
     }
 }

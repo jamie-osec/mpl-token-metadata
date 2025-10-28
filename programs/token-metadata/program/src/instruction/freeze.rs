@@ -32,8 +32,7 @@ pub fn freeze_delegated_account(
             AccountMeta::new_readonly(mint, false),
             AccountMeta::new_readonly(SPL_TOKEN_ID, false),
         ],
-        data: MetadataInstruction::FreezeDelegatedAccount
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&FreezeDelegatedAccount)()
             .unwrap(),
     }
 }
@@ -64,8 +63,7 @@ pub fn thaw_delegated_account(
             AccountMeta::new_readonly(mint, false),
             AccountMeta::new_readonly(SPL_TOKEN_ID, false),
         ],
-        data: MetadataInstruction::ThawDelegatedAccount
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&ThawDelegatedAccount)()
             .unwrap(),
     }
 }

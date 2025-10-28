@@ -1082,8 +1082,7 @@ fn set_collection_size_no_signer(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::SetCollectionSize(SetCollectionSizeArgs { size })
-            .try_to_vec()
+        data: MetadataInstruction::SetCollectionSize(SetCollectionSizeArgs { size }borsh::to_vec(&))
             .unwrap(),
     }
 }

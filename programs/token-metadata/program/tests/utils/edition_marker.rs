@@ -464,8 +464,7 @@ impl EditionMarker {
                 MintNewEditionFromMasterEditionViaTokenArgs {
                     edition: self.edition,
                 },
-            )
-            .try_to_vec()
+            borsh::to_vec(&))
             .unwrap(),
         };
 

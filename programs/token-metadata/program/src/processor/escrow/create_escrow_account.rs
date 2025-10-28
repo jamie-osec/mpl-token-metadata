@@ -133,8 +133,7 @@ pub fn process_create_escrow_account(
         bump: bump_seed[0],
     };
 
-    let serialized_data = toe
-        .try_to_vec()
+    let serialized_data = borsh::to_vec(&toe)()
         .map_err(|_| MetadataError::BorshSerializationError)?;
 
     // Create the account.

@@ -214,7 +214,7 @@ pub fn process_mint_new_edition_from_master_edition_via_token_logic<'a>(
                 ];
 
                 let marker = EditionMarkerV2::default();
-                let serialized_data = marker.try_to_vec()?;
+                let serialized_data = borsh::to_vec(&marker)()?;
 
                 create_or_allocate_account_raw(
                     *program_id,
@@ -701,7 +701,7 @@ pub fn clean_write_resize_master_edition<'a>(
     let mut master_edition_account_info_data = master_edition_account_info.try_borrow_mut_data()?;
     master_edition_account_info_data[..].fill(0);
 
-    let serialized_data = master_edition.try_to_vec()?;
+    let serialized_data = borsh::to_vec(&master_edition)()?;
     master_edition_account_info_data[..serialized_data.len()].copy_from_slice(&serialized_data);
     master_edition_account_info_data[new_len - MASTER_EDITION_FEE_FLAG_OFFSET] = fee_flag;
     master_edition_account_info_data[new_len - MASTER_EDITION_TOKEN_STANDARD_OFFSET] =
@@ -734,7 +734,7 @@ pub fn clean_write_resize_edition<'a>(
     let mut edition_account_info_data = edition_account_info.try_borrow_mut_data()?;
     edition_account_info_data[..].fill(0);
 
-    let serialized_data = edition.try_to_vec()?;
+    let serialized_data = borsh::to_vec(&edition)()?;
     edition_account_info_data[..serialized_data.len()].copy_from_slice(&serialized_data);
     edition_account_info_data[new_len - EDITION_TOKEN_STANDARD_OFFSET] = token_standard_flag;
 

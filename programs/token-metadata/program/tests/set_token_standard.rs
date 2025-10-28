@@ -82,7 +82,7 @@ async fn successfully_update_nonfungible_edition() {
 
     // Modify token standard to be None and then inject account back into ProgramTestContext.
     metadata.token_standard = None;
-    let mut data = metadata.try_to_vec().unwrap();
+    let mut data = borsh::to_vec(&metadata)().unwrap();
     let filler = vec![0u8; 679 - data.len()];
     data.extend_from_slice(&filler[..]);
     md_account.data = data;
@@ -249,7 +249,7 @@ async fn mint_matches_metadata() {
     // Modify metadata to have an invalid mint.
     metadata.mint = invalid_mint.pubkey();
 
-    let mut data = metadata.try_to_vec().unwrap();
+    let mut data = borsh::to_vec(&metadata)().unwrap();
     let filler = vec![0u8; 679 - data.len()];
     data.extend_from_slice(&filler[..]);
     md_account.data = data;

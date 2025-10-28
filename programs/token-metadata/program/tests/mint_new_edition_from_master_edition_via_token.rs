@@ -362,7 +362,7 @@ mod mint_new_edition_from_master_edition_via_token {
         // Simulate a collection where there are are missing editions with numbers lower than the current
         // supply value and ensure they can still be minted.
         master_edition_struct.supply = 8;
-        let mut data = master_edition_struct.try_to_vec().unwrap();
+        let mut data = borsh::to_vec(&master_edition_struct)().unwrap();
         let filler = vec![0u8; MAX_MASTER_EDITION_LEN - data.len()];
         data.extend_from_slice(&filler[..]);
         master_edition_account.data = data;
@@ -496,7 +496,7 @@ mod mint_new_edition_from_master_edition_via_token {
         let mut master_edition_account = get_account(&mut context, &master_edition.pubkey).await;
 
         master_edition_struct.supply = 10;
-        let mut data = master_edition_struct.try_to_vec().unwrap();
+        let mut data = borsh::to_vec(&master_edition_struct)().unwrap();
         let filler = vec![0u8; MAX_MASTER_EDITION_LEN - data.len()];
         data.extend_from_slice(&filler[..]);
         master_edition_account.data = data;

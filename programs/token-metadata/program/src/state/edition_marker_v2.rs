@@ -96,8 +96,7 @@ impl EditionMarkerV2 {
         payer_info: &AccountInfo<'a>,
         system_info: &AccountInfo<'a>,
     ) -> ProgramResult {
-        let serialized_data = self
-            .try_to_vec()
+        let serialized_data = borsh::to_vec(&self)()
             .map_err(|_| MetadataError::BorshSerializationError)?;
 
         resize_or_reallocate_account_raw(

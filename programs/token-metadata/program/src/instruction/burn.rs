@@ -55,7 +55,7 @@ pub fn burn_edition_nft(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::BurnEditionNft.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&BurnEditionNft)().unwrap(),
     }
 }
 
@@ -97,7 +97,7 @@ pub fn burn_nft(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::BurnNft.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&BurnNft)().unwrap(),
     }
 }
 
@@ -172,8 +172,7 @@ impl InstructionBuilder for super::builders::Burn {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Burn(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Burn(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }

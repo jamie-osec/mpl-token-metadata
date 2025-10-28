@@ -124,7 +124,7 @@ impl Migrate {
             ));
         }
         accounts.extend_from_slice(remaining_accounts);
-        let data = MigrateInstructionData::new().try_to_vec().unwrap();
+        let data = borsh::to_vec(&MigrateInstructionData::new()).unwrap();
 
         solana_program::instruction::Instruction {
             program_id: crate::MPL_TOKEN_METADATA_ID,
@@ -560,7 +560,7 @@ impl<'a, 'b> MigrateCpi<'a, 'b> {
                 is_writable: remaining_account.2,
             })
         });
-        let data = MigrateInstructionData::new().try_to_vec().unwrap();
+        let data = borsh::to_vec(&MigrateInstructionData::new()).unwrap();
 
         let instruction = solana_program::instruction::Instruction {
             program_id: crate::MPL_TOKEN_METADATA_ID,

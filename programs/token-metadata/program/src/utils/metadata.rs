@@ -1,4 +1,4 @@
-use borsh::{maybestd::io::Error as BorshError, BorshDeserialize, BorshSerialize};
+use borsh::{io::Error as BorshError, BorshDeserialize, BorshSerialize};
 use mpl_utils::{
     create_or_allocate_account_raw,
     token::{get_mint_authority, SPL_TOKEN_PROGRAM_IDS},
@@ -315,7 +315,7 @@ pub fn clean_write_resize_metadata<'a>(
     let mut metadata_account_info_data = metadata_account_info.try_borrow_mut_data()?;
     metadata_account_info_data[..].fill(0);
 
-    let serialized_data = metadata.try_to_vec()?;
+    let serialized_data = borsh::to_vec(&metadata)()?;
     metadata_account_info_data[..serialized_data.len()].copy_from_slice(&serialized_data);
 
     metadata_account_info_data[new_len - METADATA_FEE_FLAG_OFFSET] = fee_flag;

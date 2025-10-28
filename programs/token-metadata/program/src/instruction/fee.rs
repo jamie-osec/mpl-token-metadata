@@ -18,6 +18,6 @@ pub fn collect_fees(recipient: Pubkey, fee_accounts: Vec<Pubkey>) -> Instruction
     Instruction {
         program_id: crate::ID,
         accounts,
-        data: MetadataInstruction::Collect.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&Collect)().unwrap(),
     }
 }

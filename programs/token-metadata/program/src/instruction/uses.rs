@@ -81,8 +81,7 @@ pub fn approve_use_authority(
             AccountMeta::new_readonly(SPL_TOKEN_ID, false),
             AccountMeta::new_readonly(system_program::ID, false),
         ],
-        data: MetadataInstruction::ApproveUseAuthority(ApproveUseAuthorityArgs { number_of_uses })
-            .try_to_vec()
+        data: MetadataInstruction::ApproveUseAuthority(ApproveUseAuthorityArgs { number_of_uses }borsh::to_vec(&))
             .unwrap(),
     }
 }
@@ -125,8 +124,7 @@ pub fn revoke_use_authority(
             AccountMeta::new_readonly(SPL_TOKEN_ID, false),
             AccountMeta::new_readonly(system_program::ID, false),
         ],
-        data: MetadataInstruction::RevokeUseAuthority
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&RevokeUseAuthority)()
             .unwrap(),
     }
 }
@@ -182,8 +180,7 @@ pub fn utilize(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::Utilize(UtilizeArgs { number_of_uses })
-            .try_to_vec()
+        data: MetadataInstruction::Utilize(UtilizeArgs { number_of_uses }borsh::to_vec(&))
             .unwrap(),
     }
 }

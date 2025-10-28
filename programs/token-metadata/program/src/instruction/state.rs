@@ -75,8 +75,7 @@ impl InstructionBuilder for super::builders::Lock {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Lock(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Lock(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }
@@ -131,8 +130,7 @@ impl InstructionBuilder for super::builders::Unlock {
         Instruction {
             program_id: crate::ID,
             accounts,
-            data: MetadataInstruction::Unlock(self.args.clone())
-                .try_to_vec()
+            data: MetadataInstruction::Unlock(self.args.borsh::to_vec(&clone()))
                 .unwrap(),
         }
     }

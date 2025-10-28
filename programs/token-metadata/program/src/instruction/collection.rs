@@ -44,8 +44,7 @@ pub fn approve_collection_authority(
             AccountMeta::new_readonly(mint, false),
             AccountMeta::new_readonly(system_program::ID, false),
         ],
-        data: MetadataInstruction::ApproveCollectionAuthority
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&ApproveCollectionAuthority)()
             .unwrap(),
     }
 }
@@ -79,8 +78,7 @@ pub fn revoke_collection_authority(
             AccountMeta::new_readonly(metadata, false),
             AccountMeta::new_readonly(mint, false),
         ],
-        data: MetadataInstruction::RevokeCollectionAuthority
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&RevokeCollectionAuthority)()
             .unwrap(),
     }
 }
@@ -132,8 +130,7 @@ pub fn set_and_verify_collection(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::SetAndVerifyCollection
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&SetAndVerifyCollection)()
             .unwrap(),
     }
 }
@@ -183,8 +180,7 @@ pub fn set_and_verify_sized_collection_item(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::SetAndVerifySizedCollectionItem
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&SetAndVerifySizedCollectionItem)()
             .unwrap(),
     }
 }
@@ -217,8 +213,7 @@ pub fn set_collection_size(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::SetCollectionSize(SetCollectionSizeArgs { size })
-            .try_to_vec()
+        data: MetadataInstruction::SetCollectionSize(SetCollectionSizeArgs { size }borsh::to_vec(&))
             .unwrap(),
     }
 }
@@ -263,8 +258,7 @@ pub fn unverify_collection(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::UnverifyCollection
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&UnverifyCollection)()
             .unwrap(),
     }
 }
@@ -311,8 +305,7 @@ pub fn unverify_sized_collection_item(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::UnverifySizedCollectionItem
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&UnverifySizedCollectionItem)()
             .unwrap(),
     }
 }
@@ -359,7 +352,7 @@ pub fn verify_collection(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::VerifyCollection.try_to_vec().unwrap(),
+        data: MetadataInstruction::borsh::to_vec(&VerifyCollection)().unwrap(),
     }
 }
 
@@ -402,8 +395,7 @@ pub fn verify_sized_collection_item(
     Instruction {
         program_id,
         accounts,
-        data: MetadataInstruction::VerifySizedCollectionItem
-            .try_to_vec()
+        data: MetadataInstruction::borsh::to_vec(&VerifySizedCollectionItem)()
             .unwrap(),
     }
 }

@@ -100,8 +100,7 @@ impl MasterEditionV2 {
             ],
             data: MetadataInstruction::CreateMasterEditionV3(CreateMasterEditionArgs {
                 max_supply,
-            })
-            .try_to_vec()
+            }borsh::to_vec(&))
             .unwrap(),
         };
 
